@@ -3,10 +3,12 @@ import '@dn-web/ui/dist/scss/index.scss';
 import '~/scss/main.scss';
 import '~/assets/css/md-editor.css';
 import ui from '@dn-web/ui';
+import { io, Socket } from 'socket.io-client';
 import { createApp, defineComponent } from 'vue';
 import { ModuleTree, Store } from 'vuex';
 import PopupAbout from '~/components/popup/about.vue';
 import Titlebar from '~/components/titlebar';
+import { ClientToServerEvents, ServerToClientEvents } from '~/domain/models/socket.io';
 // import CodeInput from '~/components/codeInput';
 import AnimePlugin from '~/plugins/anime';
 import AppPlugin from '~/plugins/app';
@@ -59,6 +61,11 @@ async function init() {
     const container = buildContainer();
     container.bind<Store<IRootState>>(bindings.Store).toConstantValue(store);
 
+    const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io($ENDPOINT, {
+      reconnection: false,
+    });
+    container.bind<Socket<ServerToClientEvents, ClientToServerEvents>>(bindings.Socket).toConstantValue(socket);
+
     app.component('Titlebar', Titlebar);
     app.component('PopupAbout', PopupAbout);
     // app.component('CodeInput', CodeInput);
@@ -76,7 +83,7 @@ async function init() {
     app.use(AppPlugin, { app: $app });
     app.use(ElectronPlugin);
     app.use(AnimePlugin);
-    app.use(SocketPlugin, { store });
+    app.use(SocketPlugin, { socket, store });
 
     createInterceptors(store);
 

@@ -1,10 +1,12 @@
 import { inject, injectable } from 'inversify';
+import { Socket } from 'socket.io-client';
 import { Store } from 'vuex';
 import { userDataFileName } from '~/constants';
 import { AuthCommand } from '~/domain/commands';
 import { ICommandBus, IManifest, IQueryBus } from '~/domain/interfaces';
 import { IMenu, IRootState, IUser } from '~/domain/models';
-import { RefreshYandexTokenQuery, SessionQuery } from '~/domain/queries';
+import { ClientToServerEvents, ServerToClientEvents } from '~/domain/models/socket.io';
+import { SessionQuery } from '~/domain/queries';
 import { bindings } from '~/domain/types';
 import storage from '~/plugins/storage';
 
@@ -19,6 +21,8 @@ interface LifeCycle {
 interface IStates {
   [key: string]: symbol;
 }
+
+type TSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
 /* eslint-disable-next-line @typescript-eslint/no-require-imports */
 const StateMachine = require('javascript-state-machine');
@@ -110,7 +114,8 @@ export default class Application implements IApplication {
   constructor(
     @inject(bindings.QueryBus) private readonly _queryBus: IQueryBus,
     @inject(bindings.CommandBus) private readonly _commandBus: ICommandBus,
-    @inject(bindings.Store) private readonly _store: Store<IRootState>
+    @inject(bindings.Store) private readonly _store: Store<IRootState>,
+    @inject(bindings.Socket) private readonly _socket: TSocket
   ) {}
 
   history: Array<keyof typeof States> = [];
@@ -122,7 +127,7 @@ export default class Application implements IApplication {
   }
 
   get homeState() {
-    return States.Files;
+    return States.Preferences;
   }
 
   get fsm() {
@@ -171,11 +176,7 @@ export default class Application implements IApplication {
         this.goto(States.Yandex);
         return;
       }
-      await Promise.all([
-        // this._queryBus.exec<ProjectsQuery, IProjects>(new ProjectsQuery())
-        // this._queryBus.exec<LibraryFileQuery, string>(new LibraryFileQuery())
-      ]);
-      this._queryBus.exec(new RefreshYandexTokenQuery());
+      this._socket.emit('yandexdisk', { message: 'refresh' });
       this.goHome();
     } catch (e) {
       if (e?.message) {

@@ -14,8 +14,6 @@ export class YandexTokenQuery {
   ) {}
 }
 
-export class RefreshYandexTokenQuery {}
-
 export class YandexDiskResourceLinkQuery {
   constructor(public filename: string) {}
 }

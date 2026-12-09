@@ -11,7 +11,7 @@ import { InfoWindowQueryHandler } from './queries/infoWindow.query';
 function buildContainer() {
   const container = new Container();
   container.bind<Container>(bindings.Container).toConstantValue(container);
-  /* ------------ appliation ------------ */
+  /* ------------ application ------------ */
   container.bind<Application>(bindings.Application).to(Application).inSingletonScope();
   /* ------------ domain ------------ */
   container.bind<IQueryBus>(bindings.QueryBus).to(QueryBus);

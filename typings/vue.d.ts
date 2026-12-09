@@ -1,7 +1,11 @@
+import { Socket } from 'socket.io-client';
 import { Vue } from 'vue-property-decorator';
 import * as Vuex from 'vuex';
 import Application from '../src/application/app';
 import { IRootState } from '../src/domain/models';
+import { ClientToServerEvents, ServerToClientEvents } from '../src/domain/models/socket.io';
+
+type TSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
 declare module 'vue/types/options' {
   interface ComponentOptions<V extends Vue> {
@@ -22,6 +26,7 @@ declare module '@vue/runtime-core' {
       error: (subject: string) => void;
     };
     $dateFormat: (date: string | Date) => string;
+    $socket: TSocket;
   }
 }
 

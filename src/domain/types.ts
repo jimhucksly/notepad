@@ -4,11 +4,11 @@ const bindings = {
   Store: Symbol.for('Store'),
   QueryBus: Symbol.for('QueryBus'),
   CommandBus: Symbol.for('CommandBus'),
+  Socket: Symbol.for('Socket'),
   /* --------- queries --------- */
   AuthQuery: Symbol.for('AuthQuery'),
   SessionQuery: Symbol.for('SessionQuery'),
   YandexTokenQuery: Symbol.for('YandexTokenQuery'),
-  RefreshYandexTokenQuery: Symbol.for('RefreshYandexTokenQuery'),
   YandexDiskResourceLinkQuery: Symbol.for('YandexDiskResourceLinkQuery'),
   /* --------- commands --------- */
   RegistrationCommand: Symbol.for('RegistrationCommand'),
