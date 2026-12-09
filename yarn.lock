@@ -1915,10 +1915,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@dn-web/ui@npm:1.0.5":
-  version: 1.0.5
-  resolution: "@dn-web/ui@npm:1.0.5"
-  checksum: 10/f04c3e5e7a758e4f23d40f90cb2538e2f378d3e5aaa3a3245c01746e95368c0bcb52a712195a0c525dca0c206eb07e211ed67a4c3b996d379b2edb514127f556
+"@dn-web/ui@npm:1.0.6":
+  version: 1.0.6
+  resolution: "@dn-web/ui@npm:1.0.6"
+  checksum: 10/cb2a0f2e248c1658dd5132f2782a5fea872947c04fb4d9b81e35f361b3125563813956a3eab0f2427553a0d2cdcf8adf77e2ae6f39f6f4d6cc476eac0fe3a432
   languageName: node
   linkType: hard
 
@@ -16886,7 +16886,7 @@ __metadata:
     "@babel/runtime": "npm:7.8.4"
     "@dn-web/core": "npm:1.0.4"
     "@dn-web/datatable": "npm:1.0.0"
-    "@dn-web/ui": "npm:1.0.5"
+    "@dn-web/ui": "npm:1.0.6"
     "@ljharb/eslint-config": "npm:17.2.0"
     "@stylistic/eslint-plugin": "npm:5.10.0"
     "@types/auto-launch": "npm:5.0.1"
