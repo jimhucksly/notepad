@@ -1,16 +1,18 @@
 <template>
   <v-container id="titlebar" class="title-bar pa-0">
     <v-row no-gutters>
-      <v-col v-if="isAuth && yandexDiskAccessToken" class="d-flex align-center">
-        <button class="title-bar__button" @click="toPreferences">
-          <span style="color: var(--primary-l-4)">Preferences</span>
-        </button>
-        <button class="title-bar__button" @click="reload">
-          <span style="color: var(--primary-l-4)">Reload</span>
-        </button>
-        <button class="title-bar__button" @click="toAbout">
-          <span style="color: var(--primary-l-4)">About</span>
-        </button>
+      <v-col class="d-flex align-center">
+        <template v-if="isAuth && yandexDiskAccessToken">
+          <button class="title-bar__button" @click="toPreferences">
+            <span style="color: var(--primary-l-4)">Preferences</span>
+          </button>
+          <button class="title-bar__button" @click="reload">
+            <span style="color: var(--primary-l-4)">Reload</span>
+          </button>
+          <button class="title-bar__button" @click="toAbout">
+            <span style="color: var(--primary-l-4)">About</span>
+          </button>
+        </template>
       </v-col>
       <v-col class="d-flex align-center justify-center" style="flex-basis: 50%; position: relative;">
         <span class="titlebar-logo">

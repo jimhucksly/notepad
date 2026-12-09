@@ -2,6 +2,7 @@ import { eventBus } from '@dn-web/core';
 import axios, { AxiosProgressEvent, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { Store } from 'vuex';
 import { IResponse, IRootState } from '~/domain/models';
+import { url } from './utils/url';
 
 function createInterceptors(store: Store<IRootState>) {
   axios.interceptors.request.use(
@@ -24,7 +25,7 @@ function createInterceptors(store: Store<IRootState>) {
         if (session) {
           config.headers.SSID = session;
         }
-        config.url = $ENDPOINT + config.url;
+        config.url = url($ENDPOINT, 'api', config.url);
         return config;
       } catch (e) {
         throw new Error(e);

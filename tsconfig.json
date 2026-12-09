@@ -25,12 +25,8 @@
     "moduleDetection": "force",
     "paths": {
       "~/*": ["./src/*"],
-    }
-  },
-  "ts-node": {
-    "compilerOptions": {
-      "moduleResolution": "nodenext"
-    }
+    },
+    "resolveJsonModule": true,
   },
   "exclude": [
     "node_modules"

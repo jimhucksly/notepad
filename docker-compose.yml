@@ -10,12 +10,12 @@ services:
       - ./database/data:/var/lib/postgresql/data
       - ./database/scripts:/docker-entrypoint-initdb.d/
       - ./database/logs:/var/log/postgresql/
-  # server:
-  #   container_name: server
-  #   build: ./api
-  #   depends_on:
-  #     - database
-  #   links:
-  #     - database
-  #   ports:
-  #     - 8000:4000
+  server:
+    container_name: server
+    build: ./api
+    depends_on:
+      - database
+    links:
+      - database
+    ports:
+      - 8000:3000

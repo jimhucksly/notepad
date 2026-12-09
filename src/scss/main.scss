@@ -126,28 +126,28 @@ main {
   justify-content: center;
 }
 
-.auth_cont {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  background-color: var(--grey);
+// .auth_cont {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   height: 100%;
+//   background-color: var(--grey);
 
 
-  .title {
-    margin-bottom: 30px;
-    text-align: center;
-  }
+//   .title {
+//     margin-bottom: 30px;
+//     text-align: center;
+//   }
 
-  .signup {
-    cursor: pointer;
-    color: var(--primary);
+//   .signup {
+//     cursor: pointer;
+//     color: var(--primary);
 
-    &:hover {
-      color: var(--primary-l-1);
-    }
-  }
-}
+//     &:hover {
+//       color: var(--primary-l-1);
+//     }
+//   }
+// }
 
 .yd_cont {
   display: flex;
