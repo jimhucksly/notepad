@@ -1,5 +1,5 @@
 import { EditorView } from '@codemirror/view';
-import { Prop, Vue } from 'vue-property-decorator';
+import { Emit, Prop, Vue } from 'vue-property-decorator';
 import { checkLinks, htmlToText } from '~/helpers';
 import { IProject } from '../models';
 
@@ -9,6 +9,22 @@ export default class CreateEditProject extends Vue {
   text = '';
   editor: EditorView = null;
   onKeydownHander: (e: KeyboardEvent) => void;
+
+  @Emit('external-component-created') emitExternalComponentCreated() {
+    return this;
+  }
+
+  @Emit('cancel') emitCancel() {
+    return true;
+  }
+
+  @Emit('set-result') emitSetResult(payload: unknown) {
+    return payload;
+  }
+
+  created() {
+    this.emitExternalComponentCreated();
+  }
 
   mounted() {
     this.onKeydownHander = this.onKeydown.bind(this);

@@ -1,15 +1,13 @@
-import { io, Socket } from 'socket.io-client';
+import { Socket } from 'socket.io-client';
 import { App } from 'vue';
 import { Store } from 'vuex';
 import { IRootState } from '~/domain/models';
 import { ClientToServerEvents, ServerToClientEvents } from '~/domain/models/socket.io';
 
-export default {
-  install: (vue: App, { store }: { store: Store<IRootState> }) => {
-    const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io($ENDPOINT, {
-      reconnection: false,
-    });
+type TSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
+export default {
+  install: (vue: App, { socket, store }: { socket: TSocket; store: Store<IRootState> }) => {
     const tryReconnect = () => {
       setTimeout(() => {
         socket.io.open(err => {
@@ -28,6 +26,11 @@ export default {
 
     socket.on('connected', id => {
       store.commit('setSession', id);
+    });
+
+    socket.on('yandexdisk', payload => {
+      /* eslint-disable no-console */
+      console.log('response from socket!!', payload);
     });
 
     vue.config.globalProperties.$socket = socket;

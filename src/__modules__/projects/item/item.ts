@@ -40,6 +40,8 @@ export default class NotepadItem extends Vue {
         },
         width: '65%',
         height: '95%',
+        pressEnterAsOk: false,
+        pressEscAsCancel: false,
       })
     );
     if (!message) {

@@ -18,7 +18,7 @@
         <b-textarea v-model="message" placeholder="New record" hide-details @keydown.enter.ctrl="send"></b-textarea>
       </div>
       <div class="notepad_btns">
-        <b-button icon color="primary">
+        <b-button icon color="primary" @click="send">
           <b-icon>send</b-icon>
         </b-button>
       </div>

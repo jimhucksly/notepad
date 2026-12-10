@@ -5,19 +5,12 @@ import {
   RegistrationCommand,
   ResendCodeCommand,
   ResetPasswordCommand,
-  RevokeYandexTokenCommand,
   UpdatePasswordCommand,
   VerifyCommand,
 } from '~/domain/commands';
 import { Commandable } from '~/domain/commands/command.bus';
 import { IResponse, IRootState, IUser } from '~/domain/models';
-import {
-  AuthQuery,
-  RefreshYandexTokenQuery,
-  SessionQuery,
-  YandexDiskResourceLinkQuery,
-  YandexTokenQuery,
-} from '~/domain/queries';
+import { AuthQuery, SessionQuery, YandexDiskResourceLinkQuery, YandexTokenQuery } from '~/domain/queries';
 import { Queryable } from '~/domain/queries/query.bus';
 import { bindings } from '~/domain/types';
 import { toActionTree } from '~/helpers';
@@ -180,47 +173,9 @@ class Actions implements ActionTree<IRootState, IRootState> {
   async actionFetchYadexToken(store: TStore, query: YandexTokenQuery): Promise<IResponse<string>> {
     try {
       setProcess(store, 'creating yandex disk token...');
-      return await $http.post<YandexTokenQuery, string>('/ydtoken', query);
+      return await $http.post<YandexTokenQuery, string>('/yandexdisk?command=createToken', query);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Access token not received');
-      return Promise.reject(e);
-    } finally {
-      setProcess(store, null);
-    }
-  }
-
-  /**
-   * Refresh Token
-   * @param store Store
-   * @param {RefreshYandexTokenQuery} query
-   */
-  @Queryable(bindings.RefreshYandexTokenQuery)
-  async actionRefreshYadexToken(store: TStore, query: RefreshYandexTokenQuery): Promise<boolean> {
-    try {
-      setProcess(store, 'updating yandex disk token...');
-      await $http.post<RefreshYandexTokenQuery, boolean>('/ydtoken/refresh', query);
-      return true;
-    } catch (e) {
-      eventBus.$emit('on-toasted-error', 'Error: Access token refresh failed');
-      return Promise.reject(e);
-    } finally {
-      setProcess(store, null);
-    }
-  }
-
-  /**
-   * Revoke Token
-   * @param store Store
-   * @param {RevokeYandexTokenCommand} command
-   */
-  @Commandable(bindings.RevokeYandexTokenCommand)
-  async actionRevokeYandexToken(store: TStore, command: RevokeYandexTokenCommand): Promise<boolean> {
-    try {
-      setProcess(store, 'revoke yandex disk token...');
-      await $http.post<RefreshYandexTokenQuery, boolean>('/ydtoken/revoke', command);
-      return true;
-    } catch (e) {
-      eventBus.$emit('on-toasted-error', 'Error: Access token revoke failed');
       return Promise.reject(e);
     } finally {
       setProcess(store, null);

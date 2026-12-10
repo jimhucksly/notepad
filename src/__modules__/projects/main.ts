@@ -6,7 +6,7 @@ import { checkLinks, now } from '~/helpers';
 import { CreateProjectCommand, DeleteProjectCommand, ReadCommand } from './commands/commands';
 import Item from './item/item.vue';
 import { IFilters, IProjects } from './models';
-import { ArchivesQuery, ProjectsQuery } from './queries/queries';
+import { ProjectsQuery } from './queries/queries';
 
 @Options({
   components: {
@@ -61,7 +61,7 @@ export default class Projects extends Vue {
     const notepadCont = this.$refs.notepad_cont as HTMLElement;
     this.onScrollHandler = this.read.bind(this);
     notepadCont.addEventListener('scroll', this.onScrollHandler);
-    this.$app.$queryBus.exec(new ArchivesQuery());
+    // this.$app.$queryBus.exec(new ArchivesQuery());
   }
 
   send() {

@@ -1,3 +1,4 @@
+import { eventBus } from '@dn-web/core';
 import cloneDeep from 'lodash/cloneDeep';
 import { ActionContext, ActionTree } from 'vuex';
 import { Commandable, Queryable, Types } from '~/core';
@@ -14,7 +15,6 @@ import {
 } from '../commands/commands';
 import { IArchive, IProjects, IProjectsState } from '../models';
 import { bindings } from './bindings';
-import { eventBus } from '@dn-web/core';
 
 type TStore = ActionContext<IProjectsState, Types.IRootState>;
 
@@ -36,7 +36,7 @@ class Actions implements ActionTree<IProjectsState, Types.IRootState> {
   async actionFetchProjects(store: TStore): Promise<IProjects> {
     try {
       setProcess(store, 'get projects...');
-      const { data } = await $http.get<IProjects>('/projects');
+      const { data } = await $http.get<IProjects>('/projects/list');
       store.commit('setProjects', data);
       return data;
     } catch (e) {
@@ -63,7 +63,7 @@ class Actions implements ActionTree<IProjectsState, Types.IRootState> {
   async actionCreateProject(store: TStore, command: CreateProjectCommand): Promise<boolean> {
     try {
       setProcess(store, 'creating project...');
-      await $http.put<IProjects, boolean>('/project', command.data);
+      await $http.put<IProjects, boolean>('/projects/update', command.data);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Project creating failed');
@@ -82,7 +82,7 @@ class Actions implements ActionTree<IProjectsState, Types.IRootState> {
   async actionEditProject(store: TStore, command: EditProjectCommand): Promise<boolean> {
     try {
       setProcess(store, 'editing project...');
-      await $http.post<IProjects, boolean>('/project', command.data);
+      await $http.post<IProjects, boolean>('/projects/create', command.data);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Project edit failed');
@@ -101,7 +101,7 @@ class Actions implements ActionTree<IProjectsState, Types.IRootState> {
   async actionDeleteProject(store: TStore, command: DeleteProjectCommand): Promise<boolean> {
     try {
       setProcess(store, 'removing project...');
-      await $http.delete(`/project/?key=${command.stamp}`);
+      await $http.delete(`/projects/delete?key=${command.stamp}`);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Project delete failed');
@@ -138,10 +138,10 @@ class Actions implements ActionTree<IProjectsState, Types.IRootState> {
    * @param data
    */
   @Queryable(bindings.ArchivesQuery, Actions.namespace)
-  async actionGetArchives(store: TStore): Promise<Array<IArchive>> {
+  async actionFetchArchives(store: TStore): Promise<Array<IArchive>> {
     try {
       setProcess(store, 'get archives...');
-      const { data } = await $http.get<Array<IArchive>>('/projects/archives');
+      const { data } = await $http.get<Array<IArchive>>('/projects/archives/list');
       store.commit('setArchives', data);
       return data;
     } catch (e) {
