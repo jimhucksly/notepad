@@ -27,7 +27,7 @@ class Actions implements ActionTree<ILinksState, Types.IRootState> {
   async actionGetLinks(store: TStore): Promise<Array<ILink>> {
     try {
       setProcess(store, 'get links...');
-      const { data } = await $http.get<Array<ILink>>('/links');
+      const { data } = await $http.get<Array<ILink>>('/links/list');
       store.commit('setLinks', data);
       return data;
     } catch (e) {
@@ -47,7 +47,7 @@ class Actions implements ActionTree<ILinksState, Types.IRootState> {
   async actionUpdateLinks(store: TStore, command: UpdateLinksCommand): Promise<boolean> {
     try {
       setProcess(store, 'updating link...');
-      await $http.put('/links', command.link);
+      await $http.put('/links/set', command.link);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Links list update failed');
@@ -66,7 +66,7 @@ class Actions implements ActionTree<ILinksState, Types.IRootState> {
   async actionDeleteLink(store: TStore, command: DeleteLinkCommand): Promise<boolean> {
     try {
       setProcess(store, 'removing link...');
-      await $http.delete(`/links/?id=${command.id}`);
+      await $http.delete(`/links/delete?id=${command.id}`);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Links list item remove failed');

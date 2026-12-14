@@ -27,7 +27,7 @@ class Actions implements ActionTree<IEventsState, Types.IRootState> {
   async actionGetEvents(store: TStore): Promise<Array<IEvent>> {
     try {
       setProcess(store, 'get events...');
-      const { data } = await $http.get<Array<IEvent>>('/events');
+      const { data } = await $http.get<Array<IEvent>>('/events/list');
       store.commit('setEvents', data);
       return data;
     } catch (e) {
@@ -47,7 +47,7 @@ class Actions implements ActionTree<IEventsState, Types.IRootState> {
   async actionUpdateEvent(store: TStore, command: UpdateEventCommand): Promise<IEvent> {
     try {
       setProcess(store, 'update events...');
-      const { data } = await $http.put<IEvent, IEvents>('/events', command.event);
+      const { data } = await $http.put<IEvent, IEvents>('/events/set', command.event);
       if (data[command.event.date]) {
         const buff = { ...store.getters.getEvents };
         buff[command.event.date] = data[command.event.date];
@@ -72,7 +72,7 @@ class Actions implements ActionTree<IEventsState, Types.IRootState> {
   async actionRemoveEvent(store: TStore, command: DeleteEventCommand): Promise<boolean> {
     try {
       setProcess(store, 'removing event...');
-      await $http.delete(`/events/?date=${command.date}`);
+      await $http.delete(`/events/delete?date=${command.date}`);
       const buff = { ...store.getters.getEvents };
       delete buff[command.date];
       store.commit('setEvents', buff);
