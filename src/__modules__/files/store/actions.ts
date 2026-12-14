@@ -28,7 +28,7 @@ class Actions implements ActionTree<IFilesState, Types.IRootState> {
   async actionGetFiles(store: TStore): Promise<Array<IFile>> {
     try {
       setProcess(store, 'get files...');
-      const { data } = await $http.get<Array<IFile>>('/files');
+      const { data } = await $http.get<Array<IFile>>('/files/list');
       if (Array.isArray(data)) {
         data.forEach(f => {
           for (const i of fileTypes.keys()) {
@@ -51,25 +51,6 @@ class Actions implements ActionTree<IFilesState, Types.IRootState> {
   }
 
   /**
-   * Delete File
-   * @param store Store
-   * @param {DeleteFileCommand} command
-   */
-  @Commandable(bindings.DeleteFileCommand, Actions.namespace)
-  async actionRemoveFile(store: TStore, command: DeleteFileCommand): Promise<boolean> {
-    try {
-      setProcess(store, 'delete file...');
-      await $http.delete(`/files?id=${command.id}`);
-      return true;
-    } catch (e) {
-      eventBus.$emit('on-toasted-error', 'Error: File removing is failed');
-      return Promise.reject(e);
-    } finally {
-      setProcess(store, null);
-    }
-  }
-
-  /**
    * Upload File
    * @param store Store
    * @param {UploadFileToProjectCommand} command
@@ -78,10 +59,29 @@ class Actions implements ActionTree<IFilesState, Types.IRootState> {
   async actionUploadFile(store: TStore, command: UploadFileCommand): Promise<true> {
     try {
       setProcess(store, 'uploading file...');
-      await $http.put('/upload', command.form);
+      await $http.put('/files/upload', command.form);
       return true;
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Upload file failed');
+      return Promise.reject(e);
+    } finally {
+      setProcess(store, null);
+    }
+  }
+
+  /**
+   * Delete File
+   * @param store Store
+   * @param {DeleteFileCommand} command
+   */
+  @Commandable(bindings.DeleteFileCommand, Actions.namespace)
+  async actionRemoveFile(store: TStore, command: DeleteFileCommand): Promise<boolean> {
+    try {
+      setProcess(store, 'delete file...');
+      await $http.delete(`/files/delete?id=${command.id}`);
+      return true;
+    } catch (e) {
+      eventBus.$emit('on-toasted-error', 'Error: File removing is failed');
       return Promise.reject(e);
     } finally {
       setProcess(store, null);
