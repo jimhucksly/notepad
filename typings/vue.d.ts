@@ -1,3 +1,4 @@
+import { IToasted } from '@dn-web/ui';
 import { Socket } from 'socket.io-client';
 import { Vue } from 'vue-property-decorator';
 import * as Vuex from 'vuex';
@@ -21,10 +22,7 @@ declare module '@vue/runtime-core' {
     $electron: any;
     $slideUp: (elem: HTMLElement, duration: number) => void;
     $slideDown: (elem: HTMLElement, duration: number) => void;
-    $toasted: {
-      success: (subject: string) => void;
-      error: (subject: string) => void;
-    };
+    $toasted: IToasted;
     $dateFormat: (date: string | Date) => string;
     $socket: TSocket;
   }

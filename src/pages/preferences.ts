@@ -1,13 +1,12 @@
-import { ConfirmDialog, DialogManager } from '@dn-web/ui';
+import { ConfirmDialog, DialogManager, ValidateMixin } from '@dn-web/ui';
 import AutoLaunch from 'auto-launch';
 import { mixins, Watch } from 'vue-property-decorator';
 import { Getter, Mutation } from 'vuex-class';
 import { RevokeYandexTokenCommand, UpdatePasswordCommand } from '~/domain/commands';
 import { IResponse, IUser, IValidate } from '~/domain/models';
-import ValidationMixin from '~/mixins/validation.mixin';
 import pkg from '../../package.json';
 
-export default class Preferences extends mixins(ValidationMixin) {
+export default class Preferences extends mixins(ValidateMixin) {
   @Mutation('setYandexApiToken') setYandexApiToken: (value: string) => void;
 
   @Getter('getUserDataPath') userDataPath: string;
@@ -31,7 +30,7 @@ export default class Preferences extends mixins(ValidationMixin) {
   @Watch('isResetPasswordMode') onIsResetPasswordModeChanged() {
     if (this.isResetPasswordMode) {
       this.$nextTick(() => {
-        this.$validate(this);
+        this.validate();
       });
     }
   }
@@ -56,11 +55,6 @@ export default class Preferences extends mixins(ValidationMixin) {
         /* eslint-disable no-console */
         console.error(e);
       });
-  }
-
-  async validate(): Promise<boolean> {
-    await this.v.touch();
-    return this.v.valid();
   }
 
   async save() {

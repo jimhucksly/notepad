@@ -54,10 +54,7 @@ class Actions implements ActionTree<ILibraryState, Types.IRootState> {
   @Queryable(bindings.LibraryFileQuery, Actions.namespace)
   async actionFetchLibraryFile(store: TStore, query: LibraryFileQuery): Promise<string> {
     try {
-      let url = '/library';
-      if (query.id) {
-        url = url + '?id=' + query.id;
-      }
+      const url = '/library/' + query.id;
       setProcess(store, 'get library file...');
       const { data } = await $http.get<string>(url);
       store.commit('setLibraryData', data);
@@ -79,7 +76,7 @@ class Actions implements ActionTree<ILibraryState, Types.IRootState> {
   async actionAddLibraryFile(store: TStore, command: AddLibraryFileCommand): Promise<boolean> {
     try {
       setProcess(store, 'creating library file...');
-      const resp = await $http.put<AddLibraryFileCommand, { id: string }>('/library', command);
+      const resp = await $http.put<AddLibraryFileCommand, { id: string }>('/library/create', command);
       if (!resp || !resp.data) {
         return Promise.reject(resp);
       }
@@ -112,7 +109,7 @@ class Actions implements ActionTree<ILibraryState, Types.IRootState> {
     }
     try {
       setProcess(store, 'editing library file...');
-      await $http.post('/library', command);
+      await $http.post('/library/update', command);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Library file edit failed');
@@ -131,7 +128,7 @@ class Actions implements ActionTree<ILibraryState, Types.IRootState> {
   async actionDeleteLibraryFile(store: TStore, command: DeleteLibraryFileCommand): Promise<boolean> {
     try {
       setProcess(store, 'removing library file...');
-      await $http.delete(`/library/?id=${command.id}`);
+      await $http.delete(`/library/delete?id=${command.id}`);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Library file delete failed');

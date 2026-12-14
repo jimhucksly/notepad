@@ -27,7 +27,7 @@ class Actions implements ActionTree<ITodoState, Types.IRootState> {
   async actionGetTodo(store: TStore): Promise<Array<ITodo>> {
     try {
       setProcess(store, 'get todo list...');
-      const { data } = await $http.get<Array<ITodo>>('/todo');
+      const { data } = await $http.get<Array<ITodo>>('/todo/list');
       store.commit('setTodo', data);
       return data;
     } catch (e) {
@@ -47,7 +47,7 @@ class Actions implements ActionTree<ITodoState, Types.IRootState> {
   async actionUpdateTodo(store: TStore, command: UpdateTodoCommand): Promise<boolean> {
     try {
       setProcess(store, 'update todo list...');
-      await $http.put('/todo', command.item);
+      await $http.put('/todo/set', command.item);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Todo list item update failed');
@@ -66,7 +66,7 @@ class Actions implements ActionTree<ITodoState, Types.IRootState> {
   async actionRemoveTodo(store: TStore, command: DeleteTodoCommand): Promise<boolean> {
     try {
       setProcess(store, 'remove todo item...');
-      await $http.delete(`/todo/?id=${command.id}`);
+      await $http.delete(`/todo/delete?id=${command.id}`);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Todo list item remove failed');

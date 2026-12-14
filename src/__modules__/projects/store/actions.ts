@@ -120,7 +120,7 @@ class Actions implements ActionTree<IProjectsState, Types.IRootState> {
   async actionArchiving(store: TStore, command: ArchivingCommand): Promise<boolean> {
     try {
       setProcess(store, 'move project to archive...');
-      await $http.put<{ key: string | number }, void>('/project/archive', {
+      await $http.put<{ key: string | number }, void>('/projects/archives/create', {
         key: command.stamp,
       });
       return Promise.resolve(true);
@@ -160,7 +160,7 @@ class Actions implements ActionTree<IProjectsState, Types.IRootState> {
   async actionArchiveRestore(store: TStore, command: ArchiveRestoreCommand): Promise<boolean> {
     try {
       setProcess(store, 'archive restore...');
-      await $http.post('/project/archive/restore', command);
+      await $http.post('/projects/archives/restore', command);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Archive restore failed');
@@ -179,7 +179,7 @@ class Actions implements ActionTree<IProjectsState, Types.IRootState> {
   async actionArchiveRemove(store: TStore, command: ArchiveRemoveCommand): Promise<boolean> {
     try {
       setProcess(store, 'removing archive...');
-      await $http.delete(`/project/archive/?id=${command.id}`);
+      await $http.delete(`/projects/archives/delete?id=${command.id}`);
       return Promise.resolve(true);
     } catch (e) {
       eventBus.$emit('on-toasted-error', 'Error: Archive remove failed');

@@ -64,10 +64,10 @@ export default class LibraryPage extends Vue {
     this.$app.$queryBus.exec<LibraryFilesQuery, Array<ILibraryFile>>(new LibraryFilesQuery());
   }
 
-  async mounted() {
+  mounted() {
     this.linkClickHandler = this.linkClick.bind(this);
     eventBus.$on('codemirror-link-click', this.linkClickHandler);
-    await this.$app.$queryBus.exec<LibraryFileQuery, string>(new LibraryFileQuery());
+    // await this.$app.$queryBus.exec<LibraryFileQuery, string>(new LibraryFileQuery());
     this.buildEditor();
 
     LibraryPage.md = new MarkdownIt();

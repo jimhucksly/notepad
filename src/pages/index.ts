@@ -1,4 +1,4 @@
-import { Options, Vue } from 'vue-class-component';
+import { mixins, Options } from 'vue-class-component';
 import { Watch } from 'vue-property-decorator';
 import { Getter, Mutation } from 'vuex-class';
 import { FsmStates } from '~/application/app';
@@ -7,6 +7,7 @@ import Loading from '~/components/loading';
 import Sidebar from '~/components/sidebar';
 import { userDataFileName, userPreferencesFileName } from '~/constants';
 import { IUser } from '~/domain/models';
+import { ToastedMixin } from '~/mixins/toasted';
 import Account from '~/pages/account';
 import Auth from '~/pages/auth';
 import Preferences from '~/pages/preferences';
@@ -34,7 +35,7 @@ interface IUserPreferences {
     Sidebar,
   },
 })
-export default class Index extends Vue {
+export default class Index extends mixins(ToastedMixin) {
   @Mutation('setDownloadsTargetPath') setDownloadsTargetPath: (value: string) => void;
   @Mutation('setUserDataPath') setUserDataPath: (value: string) => void;
 
