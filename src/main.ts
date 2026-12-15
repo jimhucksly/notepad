@@ -22,7 +22,7 @@ import { IRootState } from './domain/models';
 import { bindings } from './domain/types';
 import { createInterceptors } from './http';
 import { registerModule } from './registerModule';
-import router from './router';
+import { routerInit } from './router';
 import { buildStore } from './store';
 import vuetify from './vuetify.setup';
 
@@ -73,7 +73,10 @@ async function init() {
     const $app: Application = container.get(bindings.Application);
 
     app.use(store);
+
+    const router = routerInit(store);
     app.use(router);
+
     app.use(vuetify);
     app.use(ui, {
       BIcon: {

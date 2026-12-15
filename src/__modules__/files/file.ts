@@ -36,6 +36,10 @@ export default class File extends Vue {
     window.addEventListener('resize', this.setPosition);
   }
 
+  beforeUnmount() {
+    window.removeEventListener('resize', this.setPosition);
+  }
+
   setPosition() {
     this.wrapperWidth = this.parent.clientWidth;
     this.row = Math.floor(this.index / this.count);

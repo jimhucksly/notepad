@@ -9,11 +9,7 @@ import { userDataFileName, userPreferencesFileName } from '~/constants';
 import { IUser } from '~/domain/models';
 import { ToastedMixin } from '~/mixins/toasted';
 import Account from '~/pages/account';
-import Auth from '~/pages/auth';
 import Preferences from '~/pages/preferences';
-import Reg from '~/pages/reg';
-import Reset from '~/pages/reset';
-import Verify from '~/pages/verify';
 import Yandex from '~/pages/yandex';
 import storage from '~/plugins/storage';
 
@@ -24,10 +20,6 @@ interface IUserPreferences {
 @Options({
   components: {
     Loading,
-    Auth,
-    Reg,
-    Reset,
-    Verify,
     Yandex,
     Error,
     Account,
@@ -40,8 +32,6 @@ export default class Index extends mixins(ToastedMixin) {
   @Mutation('setUserDataPath') setUserDataPath: (value: string) => void;
 
   @Getter('getIsDevelopment') isDev: boolean;
-  @Getter('getIsAuth') isAuth: boolean;
-  @Getter('getLoading') loading: boolean;
   @Getter('getError') isError: boolean;
   @Getter('getFsmState') fsmState: symbol;
   @Getter('getComponent') component: string;
@@ -114,32 +104,12 @@ export default class Index extends mixins(ToastedMixin) {
     }
   }
 
-  get isAuthWindow(): boolean {
-    return this.fsmState === FsmStates.Auth;
-  }
-
-  get isRegWindow(): boolean {
-    return this.fsmState === FsmStates.Reg;
-  }
-
-  get isResetWindow(): boolean {
-    return this.fsmState === FsmStates.Reset;
-  }
-
-  get isVerifyWindow(): boolean {
-    return this.fsmState === FsmStates.Verify;
-  }
-
   get isYandexWindow(): boolean {
     return this.fsmState === FsmStates.Yandex;
   }
 
   get yandexDiskAccessToken() {
     return this.currentUser?.yandexDiskAccessToken;
-  }
-
-  get isSidebar() {
-    return this.isAuth && this.isComponent;
   }
 
   get isComponent() {
@@ -156,5 +126,16 @@ export default class Index extends mixins(ToastedMixin) {
 
   get appIsReadyToLaunch(): boolean {
     return this.isSessionReceived && this.isUserDataPathDefined;
+  }
+
+  get _component(): string {
+    switch (true) {
+      case this.isYandexWindow:
+        return 'yandex';
+      case this.isError:
+        return 'error';
+      default:
+        return this.component;
+    }
   }
 }

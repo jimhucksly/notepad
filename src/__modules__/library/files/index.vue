@@ -17,6 +17,7 @@
       </ul>
       <b-button icon variant="flat" color="primary" class="ma-4" @click="add">
         <b-icon>plus</b-icon>
+        <span>Add</span>
       </b-button>
     </div>
   </div>
