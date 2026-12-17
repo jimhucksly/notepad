@@ -73,8 +73,11 @@
     }
   }
 
-  :deep(input) {
-    color: var(--white);
+  :deep(.b-edit-text) {
+    position: relative;
+    input {
+      color: var(--white);
+    }
   }
 }
 </style>

@@ -1,5 +1,6 @@
 import { inject, injectable } from 'inversify';
 import { Socket } from 'socket.io-client';
+import { Router } from 'vue-router';
 import { Store } from 'vuex';
 import { userDataFileName } from '~/constants';
 import { AuthCommand } from '~/domain/commands';
@@ -115,7 +116,8 @@ export default class Application implements IApplication {
     @inject(bindings.QueryBus) private readonly _queryBus: IQueryBus,
     @inject(bindings.CommandBus) private readonly _commandBus: ICommandBus,
     @inject(bindings.Store) private readonly _store: Store<IRootState>,
-    @inject(bindings.Socket) private readonly _socket: TSocket
+    @inject(bindings.Socket) private readonly _socket: TSocket,
+    @inject(bindings.Router) private readonly _router: Router
   ) {}
 
   history: Array<keyof typeof States> = [];
@@ -177,12 +179,10 @@ export default class Application implements IApplication {
         return;
       }
       this._socket.emit('yandexdisk', { message: 'refresh' });
+      this._router.push({ path: '/' });
       this.goHome();
     } catch (e) {
-      if (e?.message) {
-        throw new Error('Authentication is failed');
-      }
-      throw new Error(e);
+      throw new Error(e?.message || 'Authentication is failed');
     } finally {
       this.loading(false);
     }

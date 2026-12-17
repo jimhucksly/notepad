@@ -5,6 +5,7 @@ const bindings = {
   QueryBus: Symbol.for('QueryBus'),
   CommandBus: Symbol.for('CommandBus'),
   Socket: Symbol.for('Socket'),
+  Router: Symbol.for('Router'),
   /* --------- queries --------- */
   AuthQuery: Symbol.for('AuthQuery'),
   SessionQuery: Symbol.for('SessionQuery'),

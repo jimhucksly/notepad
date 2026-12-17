@@ -5,6 +5,7 @@ import '~/assets/css/md-editor.css';
 import ui from '@dn-web/ui';
 import { io, Socket } from 'socket.io-client';
 import { createApp, defineComponent } from 'vue';
+import { Router } from 'vue-router';
 import { ModuleTree, Store } from 'vuex';
 import PopupAbout from '~/components/popup/about.vue';
 import Titlebar from '~/components/titlebar';
@@ -70,12 +71,13 @@ async function init() {
     app.component('PopupAbout', PopupAbout);
     // app.component('CodeInput', CodeInput);
 
-    const $app: Application = container.get(bindings.Application);
-
     app.use(store);
 
     const router = routerInit(store);
     app.use(router);
+    container.bind<Router>(bindings.Router).toConstantValue(router);
+
+    const $app: Application = container.get(bindings.Application);
 
     app.use(vuetify);
     app.use(ui, {

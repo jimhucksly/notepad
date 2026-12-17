@@ -1,21 +1,16 @@
 import { mixins, Options } from 'vue-class-component';
 import { Watch } from 'vue-property-decorator';
-import { Getter, Mutation } from 'vuex-class';
+import { Getter } from 'vuex-class';
 import { FsmStates } from '~/application/app';
 import Error from '~/components/error';
 import Loading from '~/components/loading';
-import Sidebar from '~/components/sidebar';
-import { userDataFileName, userPreferencesFileName } from '~/constants';
+import { userDataFileName } from '~/constants';
 import { IUser } from '~/domain/models';
 import { ToastedMixin } from '~/mixins/toasted';
 import Account from '~/pages/account';
 import Preferences from '~/pages/preferences';
 import Yandex from '~/pages/yandex';
 import storage from '~/plugins/storage';
-
-interface IUserPreferences {
-  downloadsTargetPath: string;
-}
 
 @Options({
   components: {
@@ -24,13 +19,9 @@ interface IUserPreferences {
     Error,
     Account,
     Preferences,
-    Sidebar,
   },
 })
 export default class Index extends mixins(ToastedMixin) {
-  @Mutation('setDownloadsTargetPath') setDownloadsTargetPath: (value: string) => void;
-  @Mutation('setUserDataPath') setUserDataPath: (value: string) => void;
-
   @Getter('getIsDevelopment') isDev: boolean;
   @Getter('getError') isError: boolean;
   @Getter('getFsmState') fsmState: symbol;
@@ -39,18 +30,6 @@ export default class Index extends mixins(ToastedMixin) {
   @Getter('getYandexToken') yandexAccessToken: string;
   @Getter('getSession') session: string;
   @Getter('getUserDataPath') userDataPath: string;
-
-  async created() {
-    const getUserPath = (): Promise<string> =>
-      new Promise(resolve => {
-        this.$electron.ipcRenderer.on('user-path-response', (e: Electron.IpcRendererEvent, value: string) => {
-          resolve(value);
-        });
-        this.$electron.ipcRenderer.send('user-path-request');
-      });
-    const appPath = await getUserPath();
-    await this.setPath(appPath);
-  }
 
   mounted() {
     this.$electron.ipcRenderer.on('download-start', (e: Electron.IpcRendererEvent) => {
@@ -83,24 +62,6 @@ export default class Index extends mixins(ToastedMixin) {
         this.$app.logout();
       }
       this.$app.loading(false);
-    }
-  }
-
-  async setPath(appPath: string) {
-    try {
-      this.setUserDataPath(appPath);
-      await storage.createFile(appPath, userPreferencesFileName);
-      let downloadsTargetPath = appPath;
-      const json: IUserPreferences = await storage.get(appPath, userPreferencesFileName);
-      if (json.downloadsTargetPath !== undefined) {
-        downloadsTargetPath = json.downloadsTargetPath;
-        this.setDownloadsTargetPath(downloadsTargetPath);
-      }
-      this.$electron.ipcRenderer.send('set-download-path', downloadsTargetPath);
-    } catch (e) {
-      /* eslint-disable no-console */
-      console.error(e);
-      this.setDownloadsTargetPath(appPath);
     }
   }
 
