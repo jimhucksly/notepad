@@ -38,6 +38,7 @@ let States: IStates = {
   Yandex: Symbol.for('Yandex'),
   Account: Symbol.for('Account'),
   Preferences: Symbol.for('Preferences'),
+  Error: Symbol.for('Error'),
 };
 
 export interface IApplication {
@@ -66,6 +67,7 @@ export const toStr = (s: symbol): string => Symbol.keyFor(s);
 const appComponents = {
   [toStr(States.Account)]: 'Account',
   [toStr(States.Preferences)]: 'Preferences',
+  [toStr(States.Yandex)]: 'Yandex',
 };
 
 function buildStates(manifest: IManifest) {
@@ -191,6 +193,7 @@ export default class Application implements IApplication {
   async logout() {
     const userDataPath = this._store.getters.getUserDataPath;
     await storage.set(userDataPath, userDataFileName, { token: '' });
+    this._router.push({ path: '/auth' });
     this.goto(States.Auth);
     this.loading(false);
   }

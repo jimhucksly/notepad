@@ -22,14 +22,7 @@ const routerInit = (store: Store<IRootState>) => {
   });
 
   router.beforeEach((routeTo, routeFrom) => {
-    if (routeTo.name === 'index') {
-      const isAuth = store.getters.getIsAuth;
-      if (!isAuth) {
-        return {
-          name: 'auth',
-        };
-      }
-    }
+    //
   });
 
   return router;

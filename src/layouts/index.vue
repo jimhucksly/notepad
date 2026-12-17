@@ -1,7 +1,7 @@
 <template>
   <titlebar />
   <main>
-    <sidebar id="sidebar" />
+    <sidebar v-if="showSidebar" id="sidebar" />
     <section>
       <b-loader :visible="loading" v-if="loading" />
       <index-page v-else></index-page>

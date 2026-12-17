@@ -65,7 +65,7 @@
     font-size: var(--text-body-s);
     color: var(--white);
     opacity: 0.8;
-    transition: all 0.1;
+    transition: all 0.1s;
     cursor: pointer;
 
     &:hover {

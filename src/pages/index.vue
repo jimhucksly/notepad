@@ -1,4 +1,4 @@
 <template>
-  <component :is="_component" />
+  <component :is="component" />
 </template>
 <script src="./index.ts" lang="ts"></script>

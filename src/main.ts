@@ -55,23 +55,17 @@ async function init() {
       }
     }
 
-    const store = buildStore(storeModules);
-
-    store.commit('setManifest', manifest);
-
     const container = buildContainer();
+
+    const store = buildStore(storeModules);
+    app.use(store);
+    store.commit('setManifest', manifest);
     container.bind<Store<IRootState>>(bindings.Store).toConstantValue(store);
 
     const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io($ENDPOINT, {
       reconnection: false,
     });
     container.bind<Socket<ServerToClientEvents, ClientToServerEvents>>(bindings.Socket).toConstantValue(socket);
-
-    app.component('Titlebar', Titlebar);
-    app.component('PopupAbout', PopupAbout);
-    // app.component('CodeInput', CodeInput);
-
-    app.use(store);
 
     const router = routerInit(store);
     app.use(router);
@@ -89,6 +83,10 @@ async function init() {
     app.use(ElectronPlugin);
     app.use(AnimePlugin);
     app.use(SocketPlugin, { socket, store });
+
+    app.component('Titlebar', Titlebar);
+    app.component('PopupAbout', PopupAbout);
+    // app.component('CodeInput', CodeInput);
 
     createInterceptors(store);
 
