@@ -50,7 +50,7 @@
     "@types/vue": "2.0.0",
     "@types/webpack-env": "1.16.0",
     "axios": "1.11.0",
-    "gulp": "4.0.2",
+    "gulp": "5.0.1",
     "gulp-zip": "5.1.0",
     "json-formatter-js": "2.5.23",
     "nodemailer": "6.10.1",
