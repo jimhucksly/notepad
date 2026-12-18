@@ -1,9 +1,9 @@
 import { mixins, Options } from 'vue-class-component';
 import { Getter } from 'vuex-class';
-import Error from '~/components/error';
 import { IUser } from '~/domain/models';
 import { ToastedMixin } from '~/mixins/toasted';
 import Account from '~/pages/account';
+import Error from '~/pages/error';
 import Preferences from '~/pages/preferences';
 import Yandex from '~/pages/yandex';
 
@@ -16,7 +16,6 @@ import Yandex from '~/pages/yandex';
   },
 })
 export default class Index extends mixins(ToastedMixin) {
-  @Getter('getError') isError: boolean;
   @Getter('getComponent') component: string;
   @Getter('getCurrentUser') currentUser: IUser;
   @Getter('getYandexToken') yandexAccessToken: string;

@@ -13,7 +13,6 @@ export const stateKeys: string[] = [
   'timeout',
   'downloadsTargetPath',
   'notification',
-  'error',
   'component',
   'sections',
   'history',

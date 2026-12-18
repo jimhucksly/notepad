@@ -51,7 +51,7 @@ export interface IApplication {
   goBack: () => void;
   goHome: () => void;
   setHistory: () => void;
-  reload: () => Promise<void>;
+  reload: () => void;
   /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
   fsm: any;
   state: symbol;
@@ -68,6 +68,7 @@ const appComponents = {
   [toStr(States.Account)]: 'Account',
   [toStr(States.Preferences)]: 'Preferences',
   [toStr(States.Yandex)]: 'Yandex',
+  [toStr(States.Error)]: 'Error',
 };
 
 function buildStates(manifest: IManifest) {
@@ -131,7 +132,7 @@ export default class Application implements IApplication {
   }
 
   get homeState() {
-    return States.Files;
+    return States.Projects;
   }
 
   get fsm() {
@@ -240,16 +241,13 @@ export default class Application implements IApplication {
   }
 
   goBack() {
-    if (this.history.length === 1) {
-      if (this.state === States.Projects) {
-        return;
-      }
-      this.goto(States.Projects);
-      return;
-    }
     this.history.splice(-1, 1);
     this._store.commit('setHistory', [...this.history]);
-    this.goto(States[this.lastState]);
+    if (this.lastState) {
+      this.goto(States[this.lastState]);
+    } else {
+      this.goHome();
+    }
   }
 
   goHome() {
@@ -263,13 +261,9 @@ export default class Application implements IApplication {
     this._store.commit('setHistory', [...this.history]);
   }
 
-  async reload() {
+  reload() {
     try {
       this.loading(true);
-      await Promise.all([
-        // this._queryBus.exec<ProjectsQuery, IProjects>(new ProjectsQuery())
-        // this._queryBus.exec<LibraryFileQuery, string>(new LibraryFileQuery())
-      ]);
       setTimeout(() => {
         this.loading(false);
       }, 1000);

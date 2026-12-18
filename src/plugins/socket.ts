@@ -1,21 +1,22 @@
 import { Socket } from 'socket.io-client';
 import { App } from 'vue';
 import { Store } from 'vuex';
+import Application, { FsmStates } from '~/application/app';
 import { IRootState } from '~/domain/models';
 import { ClientToServerEvents, ServerToClientEvents } from '~/domain/models/socket.io';
 
 type TSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
 export default {
-  install: (vue: App, { socket, store }: { socket: TSocket; store: Store<IRootState> }) => {
+  install: (vue: App, { socket, store, $app }: { socket: TSocket; store: Store<IRootState>; $app: Application }) => {
     const tryReconnect = () => {
       setTimeout(() => {
         socket.io.open(err => {
           if (err) {
-            store.commit('setError', true);
+            $app.goto(FsmStates.Error);
             tryReconnect();
           } else {
-            store.commit('setError', false);
+            $app.goBack();
           }
         });
       }, 2000);

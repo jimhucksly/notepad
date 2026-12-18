@@ -82,7 +82,7 @@ async function init() {
     app.use(AppPlugin, { app: $app });
     app.use(ElectronPlugin);
     app.use(AnimePlugin);
-    app.use(SocketPlugin, { socket, store });
+    app.use(SocketPlugin, { socket, store, $app });
 
     app.component('Titlebar', Titlebar);
     app.component('PopupAbout', PopupAbout);

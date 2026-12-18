@@ -17,9 +17,8 @@ export default class Yandex extends Vue {
   @Getter('getUserDataPath') userDataPath: string;
 
   createYandexDiskPath() {
-    let href = 'https://oauth.yandex.ru/authorize?response_type=code&client_id=';
-    href = href + YandexDiskAppID;
-    this.$electron.shell.openExternal(href);
+    const url = 'https://oauth.yandex.ru/authorize?response_type=code&client_id=' + YandexDiskAppID;
+    this.$electron.shell.openExternal(url);
     setTimeout(() => {
       this.createYandexDiskStepOne = false;
       this.createYandexDiskStepTwo = true;
@@ -34,10 +33,6 @@ export default class Yandex extends Vue {
       await this.$app.$queryBus.exec(new SessionQuery());
       this.$app.$commandBus.do<AuthCommand, void>(new AuthCommand(true));
       this.$app.user(this.currentUser);
-      await Promise.all([
-        // this.$app.$queryBus.exec<ProjectsQuery, IProjects>(new ProjectsQuery())
-        // this.$app.$queryBus.exec<LibraryFileQuery, string>(new LibraryFileQuery())
-      ]);
       this.$app.goHome();
     } catch (e) {
       let message = 'Access token request failed';

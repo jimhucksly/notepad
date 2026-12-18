@@ -47,8 +47,8 @@ function createInterceptors(store: Store<IRootState>) {
 }
 
 class Http {
-  public async get<TResponse>(url: string): Promise<IResponse<TResponse>> {
-    const resp: AxiosResponse<IResponse<TResponse>> = await axios.get(url);
+  public async get<TResponse>(_url: string): Promise<IResponse<TResponse>> {
+    const resp: AxiosResponse<IResponse<TResponse>> = await axios.get(_url);
     if (resp.status === 204) {
       return Promise.resolve(void 0);
     }
@@ -58,30 +58,30 @@ class Http {
     return resp.data;
   }
 
-  public async post<TPayload, TResponse>(url: string, data: TPayload): Promise<IResponse<TResponse>> {
+  public async post<TPayload, TResponse>(_url: string, data: TPayload): Promise<IResponse<TResponse>> {
     let resp: AxiosResponse<IResponse<TResponse>>;
     try {
-      resp = await axios.post(url, data);
+      resp = await axios.post(_url, data);
       return resp.data;
     } catch (e) {
       return Promise.reject(e);
     }
   }
 
-  public async put<TPayload, TResponse>(url: string, data: TPayload): Promise<IResponse<TResponse>> {
+  public async put<TPayload, TResponse>(_url: string, data: TPayload): Promise<IResponse<TResponse>> {
     let resp: AxiosResponse<IResponse<TResponse>>;
     try {
-      resp = await axios.put(url, data);
+      resp = await axios.put(_url, data);
       return resp.data;
     } catch (e) {
       return Promise.reject(e);
     }
   }
 
-  public async delete(url: string): Promise<IResponse<string>> {
+  public async delete(_url: string): Promise<IResponse<string>> {
     let resp: AxiosResponse<IResponse<string>>;
     try {
-      resp = await axios.delete(url);
+      resp = await axios.delete(_url);
       return resp.data;
     } catch (e) {
       return Promise.reject(e);

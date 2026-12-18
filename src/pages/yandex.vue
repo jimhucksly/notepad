@@ -11,12 +11,12 @@
           </span>
         </div>
         <img src="assets/images/yd.png" width="170" height="110" alt="" class="mb-3" />
-        <template v-if="createYandexDiskStepOne && !$app">
+        <template v-if="createYandexDiskStepOne">
           <b-button size="l" class="my-5" @click.prevent="createYandexDiskPath">
             Go!
           </b-button>
         </template>
-        <template v-if="createYandexDiskStepTwo || $app">
+        <template v-if="createYandexDiskStepTwo">
           <div class="mb-3">
             <span
               class="font-semibold text-body-l white--text py-5 d-inline-block"
