@@ -185,6 +185,7 @@ export default class Application implements IApplication {
       this._router.push({ path: '/' });
       this.goHome();
     } catch (e) {
+      this._router.push({ path: '/auth' });
       throw new Error(e?.message || 'Authentication is failed');
     } finally {
       this.loading(false);
